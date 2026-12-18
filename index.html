@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scott Antique Markets | Website redesign concept</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173450;--navy-d:#0F2439;--blue:#71A2CF;--sky:#A1CAEB;--ice:#EEF5FB;--cream:#FAF7F1;--ink:#14263A;--text:#46576A;--line:#DCE6EF;--gold:#C9A45C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font-family:'Source Sans 3',Arial,sans-serif;color:var(--text);font-size:18px;line-height:1.65;background:#fff}
+h1,h2,h3,h4{font-family:Marcellus,Georgia,serif;color:var(--ink);margin:0;line-height:1.12;font-weight:400}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font:700 16px 'Source Sans 3',sans-serif;letter-spacing:.03em;text-decoration:none;border-radius:4px;transition:background .2s,transform .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-sky{background:var(--sky);color:var(--navy-d)}.btn-sky:hover{background:#B8D8F1}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-d)}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}.btn-line:hover{background:var(--navy);color:#fff}
+.ic{width:18px;height:18px;flex:none}
+
+.concept-bar{background:#FFF7E8;color:#6B4A12;text-align:center;font:700 13px/1.4 'Source Sans 3',sans-serif;padding:7px 16px;border-bottom:1px solid #F0DFC0}
+.nextbar{background:var(--sky);color:var(--navy-d);font-size:15px;font-weight:600}
+.nextbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 22px;min-height:40px;padding-top:4px;padding-bottom:4px;text-align:center}
+.nextbar b{font-weight:700}
+.nextbar a{color:var(--navy-d)}
+
+.site-header{background:var(--navy);position:sticky;top:0;z-index:60;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;position:relative}
+.brand img{height:60px;width:auto}
+.main-nav{display:flex;align-items:center;gap:0}
+.item{position:relative}
+.top{display:flex;align-items:center;gap:6px;padding:12px 13px;font:600 16px 'Source Sans 3',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
+.top:hover{color:var(--sky)}
+.sub{position:absolute;left:0;top:100%;min-width:240px;background:#fff;border-top:3px solid var(--sky);border-radius:0 0 8px 8px;box-shadow:0 20px 40px rgba(15,36,57,.25);padding:8px;display:none}
+.item:hover .sub,.item:focus-within .sub{display:block}
+.sub a{display:block;padding:9px 12px;border-radius:6px;text-decoration:none;color:var(--text);font-size:16px}
+.sub a:hover{background:var(--ice);color:var(--navy)}
+.main-nav .cta{margin-left:12px;min-height:46px;padding:0 20px}
+.menu-btn{display:none;align-items:center;gap:8px;background:transparent;border:2px solid #fff;color:#fff;border-radius:4px;padding:0 14px;min-height:46px;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:inline}
+
+.hero{position:relative;color:#fff;background:var(--navy-d);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(12,30,48,.94) 0%,rgba(15,36,57,.82) 48%,rgba(15,36,57,.35) 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center;padding-top:90px;padding-bottom:96px}
+.hero .eyebrow{color:var(--sky)}
+.hero h1{color:#fff;font-size:clamp(40px,4.8vw,64px);margin:14px 0 20px}
+.hero p.lead{font-size:20px;color:#D6E3EF;max-width:600px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.shows{display:grid;gap:14px}
+.show{background:rgba(255,255,255,.96);color:var(--text);border-radius:10px;padding:22px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.show .date{flex:none;width:104px;white-space:nowrap;text-align:center;border-right:2px solid var(--line);padding-right:16px}
+.show .date span{display:block;font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.16em;color:var(--blue)}
+.show .date b{display:block;font:400 30px Marcellus,serif;color:var(--navy);line-height:1.1}
+.show h3{font-size:22px}
+.show p{font-size:15.5px;line-height:1.45;margin-top:4px}
+.show small{display:inline-block;margin-top:6px;font:700 12px 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+
+.stats{background:var(--navy);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:30px;padding-bottom:30px;text-align:center}
+.stats b{display:block;font:400 32px Marcellus,serif;color:var(--sky);line-height:1.1}
+.stats span{font-size:15px;color:#BFD1E2}
+
+section.pad{padding:92px 0}
+.head{max-width:780px;margin:0 auto 46px;text-align:center}
+.head h2{font-size:clamp(34px,4vw,50px);margin-top:10px}
+.head p{margin-top:14px}
+.finds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:14px}
+.find{position:relative;border-radius:10px;overflow:hidden;margin:0}
+.find img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.find:hover img{transform:scale(1.05)}
+.find figcaption{position:absolute;left:12px;bottom:12px;background:rgba(15,36,57,.86);color:#fff;font:600 14px 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:4px}
+.find.tall{grid-row:span 2}
+.find.wide{grid-column:span 2}
+
+.sched{background:var(--ice)}
+.cal{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.panel{background:#fff;border-radius:14px;padding:34px;box-shadow:0 12px 30px rgba(15,36,57,.07)}
+.panel h3{font-size:30px}
+.panel .meta{margin:6px 0 4px;font-size:16px}
+.panel .hours{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;background:var(--ice);border-radius:8px;padding:10px 14px;margin:14px 0 22px}
+.panel .hours b{color:var(--navy)}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m{border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center}
+.m span{display:block;font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.16em;color:var(--blue)}
+.m b{display:block;font:400 24px Marcellus,serif;color:var(--navy)}
+.m.next{background:var(--navy);border-color:var(--navy)}
+.m.next span{color:var(--sky)}
+.m.next b{color:#fff}
+.m.closed b{font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.06em;color:#9A6B6B;padding:6px 0}
+.panel.oh .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+.legend{margin-top:16px;font-size:14px;display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:3px;background:var(--navy);display:inline-block}
+
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vcard{border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.vcard>img{width:100%;height:240px;object-fit:cover}
+.vcard .b{padding:30px;display:flex;flex-direction:column;flex:1}
+.vcard h3{font-size:28px;margin:6px 0 16px}
+.vcard dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:10px 16px;font-size:16.5px}
+.vcard dt{font:700 12px 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.vcard dd{margin:0}
+.vcard dd b{color:var(--navy)}
+.vcard .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:24px}
+.plan{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.plan a{padding:10px 18px;border-radius:40px;background:var(--ice);color:var(--navy);text-decoration:none;font-weight:700;font-size:15.5px}
+.plan a:hover{background:var(--sky)}
+
+.about{background:var(--cream)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split h2{font-size:clamp(32px,3.6vw,46px);margin:10px 0 18px}
+.split p+p{margin-top:14px}
+.about .ph{position:relative}
+.about .ph img{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover;filter:saturate(.9)}
+.about .ph span{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--navy);font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:4px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.timeline div{border-top:3px solid var(--blue);padding-top:10px;font-size:15.5px;line-height:1.45}
+.timeline b{display:block;font:400 22px Marcellus,serif;color:var(--navy)}
+
+.vendors{background:var(--navy);color:#C9D8E6}
+.vendors .split h2{color:#fff}
+.vendors .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vendors .links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border:1px solid #2E4A66;border-radius:10px;text-decoration:none;color:#fff;font-weight:700;transition:border-color .2s,background .2s}
+.vendors .links a:hover{border-color:var(--sky);background:rgba(161,202,235,.08)}
+.vendors .links a span{color:var(--sky)}
+
+.news{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:var(--ice);border-radius:16px;padding:44px}
+.news h2{font-size:clamp(28px,3vw,38px);margin:8px 0 10px}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{flex:1;min-width:220px;height:52px;border:1.5px solid var(--line);border-radius:4px;padding:0 16px;font:16px 'Source Sans 3',sans-serif;background:#fff}
+.news .msg{display:none;margin-top:10px;font-size:15px;color:var(--navy);font-weight:600}
+.notice{margin-top:24px;display:flex;gap:14px;align-items:flex-start;border:1.5px solid #E7D6B2;background:#FFFBF2;border-radius:12px;padding:18px 20px;font-size:15.5px;color:#5E4A22}
+.notice svg{flex:none;color:#B5852A;margin-top:2px}
+
+footer{background:var(--navy-d);color:#A9BDD0;padding:66px 0 26px;font-size:15.5px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:#fff;font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{color:var(--sky)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+footer .flogo{height:62px;width:auto;margin-bottom:16px}
+footer .social{display:flex;gap:10px;margin-top:16px}
+footer .social a{width:38px;height:38px;border-radius:50%;border:1.5px solid #3A5875;display:grid;place-items:center}
+footer .legal{border-top:1px solid #213B55;margin-top:42px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px}
+
+@media (max-width:1150px){
+ .main-nav{display:none;position:absolute;left:-28px;right:-28px;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 28px 24px;box-shadow:0 18px 30px rgba(0,0,0,.2);max-height:calc(100vh - 150px);overflow:auto}
+ .main-nav.open{display:flex}
+ .top{width:100%;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);color:var(--navy)}
+ .top:hover,.item.open .top{color:var(--blue)}
+ .sub{position:static;box-shadow:none;border-top:0;padding:4px 0 10px;display:none;min-width:0}
+ .item:hover .sub{display:none}
+ .item.open .sub,.item:focus-within .sub{display:block}
+ .item.open .top svg{transform:rotate(180deg)}
+ .main-nav .cta{margin:18px 0 0;background:var(--navy);color:#fff}
+ .menu-btn{display:inline-flex}
+ .hero .wrap{grid-template-columns:1fr}
+ .cal{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+ .split,.visit .grid,.news{grid-template-columns:1fr}
+ .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .finds{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+ .find.wide{grid-column:span 2}
+ footer .cols{grid-template-columns:1fr 1fr}
+ section.pad{padding:72px 0}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ .main-nav{left:-18px;right:-18px;padding:6px 18px 24px}
+ .hdr{min-height:74px}
+ .brand img{height:44px}
+ .menu-btn span{display:none}
+ .menu-btn{padding:0 11px}
+ .nextbar{font-size:14px}
+ .hero .wrap{padding-top:56px;padding-bottom:60px}
+ .panel{padding:24px 18px}
+ .months{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .timeline,.vendors .links,footer .cols{grid-template-columns:1fr}
+ .vcard dl{grid-template-columns:1fr;gap:2px}
+ .vcard dd{margin-bottom:10px}
+ .news{padding:28px 22px}
+ .cb-long{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Website redesign concept by Mayowa Adejayan<span class="cb-long">, not the official site</span>. Visit <a href="https://www.scottantiquemarket.com/">scottantiquemarket.com</a></div>
+<div class="nextbar"><div class="wrap"><span><b>Next shows:</b> Atlanta, Jan 7-10, 2027</span><span>Columbus, Ohio, Jan 23-24, 2027</span><a href="#schedule">See all 2027 dates</a></div></div>
+
+<header class="site-header">
+<div class="wrap hdr">
+<a href="#" class="brand"><img src="images/logo.png" alt="Scott Antique Markets" width="1040" height="355"></a>
+<nav id="main-nav" class="main-nav" aria-label="Main">
+<div class="item"><button class="top" type="button">Shows <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="#schedule">2027 Schedule</a><a href="https://www.scottantiquemarket.com/show-map">Atlanta Show Map</a><a href="https://www.scottantiquemarket.com/ohio-show-map">Ohio Show Map</a><a href="https://www.scottantiquemarket.com/showphotos-ohio">Ohio Show Photos</a></div></div>
+<div class="item"><button class="top" type="button">Visit <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="#visit">Locations &amp; Hours</a><a href="https://www.scottantiquemarket.com/hotels-atl">Atlanta Hotels</a><a href="https://www.scottantiquemarket.com/hotels-oh">Ohio Hotels</a><a href="https://www.scottantiquemarket.com/restaurants">Restaurants</a><a href="https://www.scottantiquemarket.com/shipping">Shipping</a><a href="https://www.scottantiquemarket.com/coupon">Coupon</a></div></div>
+<div class="item"><button class="top" type="button">Vendors <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="https://www.scottantiquemarket.com/register">Register</a><a href="https://www.scottantiquemarket.com/booth-pricing">Booth Pricing</a><a href="https://www.scottantiquemarket.com/dealer-letter">Dealer Letter</a><a href="https://www.scottantiquemarket.com/show-policy">Show Policy</a><a href="https://www.scottantiquemarket.com/rentals">Rentals</a></div></div>
+<div class="item"><a class="top" href="#about">About</a></div>
+<div class="item"><a class="top" href="#contact">Contact</a></div>
+<a class="btn btn-sky cta" href="https://www.scottantiquemarket.com/register">Vendor Signup</a>
+</nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<img src="images/aisle-art.jpg" alt="Shoppers browsing paintings in a busy aisle at the Atlanta Expo Center">
+<div class="wrap">
+<div>
+<p class="eyebrow">Antiques · Interiors · &amp; More · Since 1987</p>
+<h1>The World’s Largest Monthly Indoor Antique &amp; Interiors Show</h1>
+<p class="lead">Antiques, vintage, specialty interior design pieces, custom furniture, clothing, art and much more, across 361,000 square feet of the Atlanta Expo Centers. Second weekend of every month.</p>
+<div class="actions"><a class="btn btn-sky" href="#schedule">See 2027 Show Dates</a><a class="btn btn-ghost" href="#visit">Plan Your Visit</a></div>
+</div>
+<div class="shows">
+<div class="show"><div class="date"><span>JAN</span><b>7-10</b></div><div><h3>Atlanta Show</h3><p>Atlanta Expo Centers, North &amp; South buildings. Thu-Sun.</p><small>$5 admission · free parking</small></div></div>
+<div class="show"><div class="date"><span>JAN</span><b>23-24</b></div><div><h3>Ohio Show</h3><p>Ohio Expo Center, Columbus. Sat &amp; Sun.</p><small>Free admission</small></div></div>
+</div>
+</div>
+</section>
+
+<div class="stats"><div class="wrap">
+<div><b>Since 1987</b><span>Atlanta’s premier antique &amp; interiors destination</span></div>
+<div><b>361,000</b><span>square feet of shopping in Atlanta</span></div>
+<div><b>12 shows</b><span>a year in Atlanta, 2nd weekend monthly</span></div>
+<div><b>$5</b><span>admission, good all weekend. Parking free</span></div>
+</div></div>
+
+<section class="pad" id="finds">
+<div class="wrap">
+<div class="head"><p class="eyebrow">What you’ll find</p><h2>Antiques, interiors &amp; more</h2><p>From blue-and-white porcelain to original art, fine jewelry and statement furniture, the show floor changes every month.</p></div>
+<div class="finds">
+<figure class="find tall"><img src="images/blue-white.jpg" alt="Blue and white porcelain vases and jars"><figcaption>Porcelain &amp; décor</figcaption></figure>
+<figure class="find wide"><img src="images/flags-shoppers.jpg" alt="Shoppers looking at framed nautical flags and rustic furniture" style="object-position:center 40%"><figcaption>Furniture &amp; interiors</figcaption></figure>
+<figure class="find tall"><img src="images/art-booth.jpg" alt="Art booth with landscape paintings"><figcaption>Art</figcaption></figure>
+<figure class="find"><img src="images/jewelry-shoppers.jpg" alt="Shoppers trying on jewelry"><figcaption>Jewelry</figcaption></figure>
+<figure class="find"><img src="images/antiques-sign.jpg" alt="Vintage ANTIQUES sign with a live-edge table"><figcaption>Vintage finds</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="pad sched" id="schedule">
+<div class="wrap">
+<div class="head"><p class="eyebrow">2027 show schedule</p><h2>Mark your calendar</h2><p>Every date in one place, easy to read on any phone.</p></div>
+<div class="cal">
+<div class="panel">
+<p class="eyebrow">Atlanta, Georgia</p>
+<h3>Atlanta Expo Centers</h3>
+<p class="meta">3650 &amp; 3850 Jonesboro Rd SE · 2nd weekend of every month</p>
+<div class="hours"><span><b>Thu</b> 10am-5pm</span><span><b>Fri &amp; Sat</b> 9am-6pm</span><span><b>Sun</b> 10am-4pm</span></div>
+<div class="months">
+<div class="m next"><span>JAN</span><b>7-10</b></div><div class="m"><span>FEB</span><b>11-14</b></div><div class="m"><span>MAR</span><b>11-14</b></div><div class="m"><span>APR</span><b>8-11</b></div>
+<div class="m"><span>MAY</span><b>6-9</b></div><div class="m"><span>JUNE</span><b>10-13</b></div><div class="m"><span>JULY</span><b>8-11</b></div><div class="m"><span>AUG</span><b>12-15</b></div>
+<div class="m"><span>SEPT</span><b>9-12</b></div><div class="m"><span>OCT</span><b>7-10</b></div><div class="m"><span>NOV</span><b>11-14</b></div><div class="m"><span>DEC</span><b>9-12</b></div>
+</div>
+<p class="legend"><i></i> Next show</p>
+</div>
+<div class="panel oh">
+<p class="eyebrow">Columbus, Ohio</p>
+<h3>Ohio Expo Center</h3>
+<p class="meta">717 East 17th Ave · Monthly, November to March</p>
+<div class="hours"><span><b>Sat</b> 9am-6pm</span><span><b>Sun</b> 10am-4pm</span></div>
+<div class="months">
+<div class="m next"><span>JAN</span><b>23-24</b></div><div class="m"><span>FEB</span><b>20-21</b></div>
+<div class="m closed"><span>MAR</span><b>Closed for Easter</b></div><div class="m"><span>NOV</span><b>27-28</b></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pad visit" id="visit">
+<div class="wrap">
+<div class="head"><p class="eyebrow">Plan your visit</p><h2>Two great show locations</h2></div>
+<div class="grid">
+<article class="vcard"><img src="images/expo-exterior.jpg" alt="Atlanta Exposition Center entrance"><div class="b">
+<p class="eyebrow">Atlanta, Georgia</p><h3>Atlanta Expo Centers</h3>
+<dl>
+<dt>Address</dt><dd>3650 &amp; 3850 Jonesboro Rd SE<br>Atlanta, GA 30354</dd>
+<dt>Hours</dt><dd>Thu 10am-5pm · Fri &amp; Sat 9am-6pm · Sun 10am-4pm</dd>
+<dt>Admission</dt><dd><b>$5 per person</b>, cash only at the gate. Good all weekend!</dd>
+<dt>Parking</dt><dd><b>Free</b></dd>
+<dt>Phone</dt><dd>North <a href="tel:+14043612000">(404) 361-2000</a> · South <a href="tel:+14043632299">(404) 363-2299</a></dd>
+</dl>
+<div class="actions"><a class="btn btn-navy" href="https://www.google.com/maps/place/Scott+Antique+Markets,+Atlanta/@33.6558345,-84.3709497,17z">Get Directions</a><a class="btn btn-line" href="https://www.scottantiquemarket.com/show-map">Show Map</a></div>
+</div></article>
+<article class="vcard"><img src="images/booth-ferns.jpg" alt="Elegant booth with lamps, silver and ferns" style="object-position:center 35%"><div class="b">
+<p class="eyebrow">Columbus, Ohio</p><h3>Ohio Expo Center</h3>
+<dl>
+<dt>Address</dt><dd>717 East 17th Ave (Ohio State Fairgrounds)<br>Columbus, OH 43211</dd>
+<dt>Hours</dt><dd>Sat 9am-6pm · Sun 10am-4pm</dd>
+<dt>Admission</dt><dd><b>Free!</b></dd>
+<dt>Parking</dt><dd>Fairgrounds parking $10 · Weekend pass $30 · Camping $55</dd>
+<dt>Phone</dt><dd><a href="tel:+16142964484">(614) 296-4484</a> (show dates only)</dd>
+</dl>
+<div class="actions"><a class="btn btn-navy" href="https://www.google.com/maps/place/Ohio+Expo+Center+%26+State+Fair,+717+E+17th+Ave,+Columbus,+OH+43211">Get Directions</a><a class="btn btn-line" href="https://www.scottantiquemarket.com/ohio-show-map">Show Map</a></div>
+</div></article>
+</div>
+<div class="plan"><a href="https://www.scottantiquemarket.com/hotels-atl">Atlanta hotel deals</a><a href="https://www.scottantiquemarket.com/hotels-oh">Ohio hotel deals</a><a href="https://www.scottantiquemarket.com/restaurants">Restaurants</a><a href="https://www.scottantiquemarket.com/shipping">Shipping your finds</a><a href="https://www.scottantiquemarket.com/coupon">Admission coupon</a></div>
+</div>
+</section>
+
+<section class="pad about" id="about">
+<div class="wrap split">
+<div class="ph"><img src="images/vintage-1980s.jpg" alt="Early days at the Atlanta Exposition Center entrance"><span>From the archives</span></div>
+<div>
+<p class="eyebrow">Our story</p>
+<h2>A show built on customer service</h2>
+<p>For nearly 40 years, founder Don Scott made a living buying and selling antiques, travelling the country with family members to find pieces and sell them at shows. After years as an exhibitor, he wanted to start his own show with an emphasis on customer service.</p>
+<p>The Atlanta show was successful from the beginning and quickly expanded to Columbus, Ohio. Today it’s the World’s Largest Monthly Indoor Antique and Interiors Show.</p>
+<div class="timeline">
+<div><b>1987</b>The first show opens at the Lakewood Fairgrounds</div>
+<div><b>Mid-1990s</b>Grows to fill all 361,000 sq ft of the Atlanta Expo Centers</div>
+<div><b>Today</b>Monthly in Atlanta, plus Columbus, Ohio every winter</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pad vendors" id="vendors">
+<div class="wrap split">
+<div>
+<p class="eyebrow" style="color:var(--sky)">For dealers</p>
+<h2>Sell at Scott Antique Markets</h2>
+<p>Join the dealers who bring antiques, vintage, art and interiors to shoppers every month. Everything you need to get set up is right here.</p>
+<div style="margin-top:26px"><a class="btn btn-sky" href="https://www.scottantiquemarket.com/register">Vendor Signup</a></div>
+</div>
+<div class="links">
+<a href="https://www.scottantiquemarket.com/register">Register <span>→</span></a>
+<a href="https://www.scottantiquemarket.com/booth-pricing">Booth Pricing <span>→</span></a>
+<a href="https://www.scottantiquemarket.com/dealer-letter">Dealer Letter <span>→</span></a>
+<a href="https://www.scottantiquemarket.com/show-policy">Show Policy <span>→</span></a>
+<a href="https://www.scottantiquemarket.com/rentals">Rentals <span>→</span></a>
+<a href="https://www.scottantiquemarket.com/hotels-atl">Vendor Hotel Deals <span>→</span></a>
+</div>
+</div>
+</section>
+
+<section class="pad" id="news">
+<div class="wrap">
+<div class="news">
+<div><p class="eyebrow">Stay in the loop</p><h2>Get show news first</h2><p>Sign up with your email address to receive news and updates.</p></div>
+<div>
+<form onsubmit="this.nextElementSibling.style.display='block';this.reset();return false;"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-navy" type="submit">Sign Up</button></form>
+<p class="msg">This is a design concept, so no email was collected.</p>
+</div>
+</div>
+<div class="notice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><p><b>Stay safe:</b> if you receive messages claiming to be from us, please verify them. We only contact you through our official page or by phone, and we will never ask for money wires or credit card payment.</p></div>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<div class="cols">
+<div><img class="flogo" src="images/logo.png" alt="Scott Antique Markets" width="1040" height="355"><p>The World’s Largest Monthly Indoor Antique &amp; Interiors Show, since 1987.</p>
+<div class="social">
+<a href="https://www.facebook.com/scottantiquemarkets" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+<a href="https://www.instagram.com/scottantiquemarkets/" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+<a href="https://www.tiktok.com/@scott.antique.mar" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3c.4 2.6 1.9 4.2 4.5 4.4v3c-1.5.1-2.8-.4-4.4-1.3v5.6c0 7.2-7.9 9.4-11 4.3-2-3.3-.8-9.1 5.7-9.3v3.1c-.5.1-1 .2-1.5.4-1.4.5-2.2 1.4-2 3 .5 3.1 6.1 4 5.7-2V3z"/></svg></a>
+<a href="https://www.pinterest.com/scottantiquemarkets/" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.1-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 1.9 1.6 1.9 1.9 0 3.2-2.4 3.2-5.3 0-2.2-1.5-3.8-4.2-3.8-3.1 0-4.9 2.3-4.9 4.8 0 .9.3 1.5.7 1.9.2.2.2.3.1.6l-.2.8c-.1.3-.3.4-.5.3-1.4-.6-2-2.1-2-3.8 0-2.8 2.4-6.2 7.1-6.2 3.8 0 6.3 2.8 6.3 5.7 0 3.9-2.2 6.9-5.4 6.9-1.1 0-2.1-.6-2.4-1.3l-.7 2.7c-.2.8-.6 1.6-1 2.2A10 10 0 1 0 12 2z"/></svg></a>
+</div></div>
+<div><h3>Home Office</h3><ul><li>PO Box 60, Bremen, OH 43107</li><li>Mon-Fri 8:30am-4:30pm</li><li><a href="tel:+17405692800">(740) 569-2800</a></li><li>North ext 21 · South ext 20 · Ohio ext 17</li><li><a href="mailto:info@scottantiquemarket.com">info@scottantiquemarket.com</a></li></ul></div>
+<div><h3>Shows</h3><ul><li><a href="#schedule">2027 Schedule</a></li><li><a href="#visit">Locations &amp; Hours</a></li><li><a href="https://www.scottantiquemarket.com/show-map">Atlanta Show Map</a></li><li><a href="https://www.scottantiquemarket.com/ohio-show-map">Ohio Show Map</a></li><li><a href="https://www.scottantiquemarket.com/coupon">Coupon</a></li></ul></div>
+<div><h3>Vendors</h3><ul><li><a href="https://www.scottantiquemarket.com/register">Register</a></li><li><a href="https://www.scottantiquemarket.com/booth-pricing">Booth Pricing</a></li><li><a href="https://www.scottantiquemarket.com/dealer-letter">Dealer Letter</a></li><li><a href="https://www.scottantiquemarket.com/show-policy">Show Policy</a></li><li><a href="https://www.scottantiquemarket.com/rentals">Rentals</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Scott Antique Markets. All Rights Reserved.</span><span>Concept redesign by Mayowa Adejayan</span></div>
+</div>
+</footer>
+
+<script>
+(function(){
+var b=document.querySelector('.menu-btn'),n=document.getElementById('main-nav');
+function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');n.classList.toggle('open',o);}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});
+n.querySelectorAll('button.top').forEach(function(t){t.addEventListener('click',function(){var it=t.parentNode,o=!it.classList.contains('open');n.querySelectorAll('.item.open').forEach(function(x){if(x!==it)x.classList.remove('open');});it.classList.toggle('open',o);t.setAttribute('aria-expanded',o);});});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body>
+</html>
